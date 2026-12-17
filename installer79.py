@@ -58,6 +58,8 @@ def check(setup,trial):
         root=Path(tmp)
         found=c.names(root)
         extra=[n for n in found if n not in table and not n.startswith('$PLUGINSDIR/') and n!='uninstall.exe']
+        # 7-Zip also lists the empty marker the setup makes while it works.
+        if 'installing.tmp' in extra and not (root/'installing.tmp').stat().st_size:extra.remove('installing.tmp')
         c.require(not extra,('Not in the index',extra[:5]))
         c.require(set(table)<=set(found),'Files are missing from the setup')
         for n,row in table.items():c.require(c.record(root/n)==row,n)
