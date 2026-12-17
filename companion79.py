@@ -8,7 +8,8 @@
 
 Signing the programs goes between assemble and catalog, because the manifest and catalog hold the hashes of the signed programs.
 Signing AuthorBridge.dll goes between catalog and index. OpenStage Author reads the catalog from it only when that signature is ours.
-Inputs are in inputs79.json: exact folders with the SHA-256 of the archive each one came from."""
+Inputs are in inputs79.json: exact folders with the SHA-256 of the archive each one came from, the two OpenStage Author scripts used
+here, and the three programs as they were tested."""
 from pathlib import Path
 import ctypes,fnmatch,hashlib,json,os,re,shutil,subprocess as sp,sys,tempfile,zipfile
 from ctypes import wintypes as wt
@@ -18,6 +19,7 @@ ROOT=Path(__file__).resolve().parent
 WORK=ROOT.parent
 WORKSPACE=WORK.parents[1]
 KIT=WORKSPACE/'build/v78/Claude'
+STORE=WORKSPACE/'build/v79'  # where the downloaded archives are kept. A release is built in a folder of its own
 APP=WORK/'Companion/Avatar'
 INDEX=WORK/'Companion/Avatar-index.json'
 CARRIER='AuthorBridge.dll'
@@ -49,10 +51,25 @@ def inputs():
     data=json.loads((ROOT/'inputs79.json').read_bytes())
     for name in ('python','ffmpeg'):
         row=data[name]
-        require(digest(WORK/row['archive'])==row['sha256'],'Changed archive '+name)
-        row['folder']=WORK/row['folder']
+        require(digest(STORE/row['archive'])==row['sha256'],'Changed archive '+name)
+        row['folder']=STORE/row['folder']
         require(row['folder'].is_dir(),row['folder'])
+    for name,value in data['tools'].items():
+        require(digest(author()/'tools'/name)==value,'Another version of tools/'+name+' in '+str(author()))
     return data
+
+def unpacked(name):
+    """The files taken from an archive must still be the ones in it. The archive itself has a known SHA-256."""
+    row=inputs()[name]
+    folder=row['folder']
+    with zipfile.ZipFile(STORE/row['archive']) as z:
+        inside={i.filename:i for i in z.infolist() if not i.is_dir()}
+        wanted=python_files(folder) if name=='python' else ['ffmpeg.exe','ffprobe.exe']
+        for leaf in wanted:
+            place,=[p for p in inside if p==leaf or p.endswith('/bin/'+leaf)]
+            with z.open(inside[place]) as f:value=hashlib.file_digest(f,'sha256').hexdigest()
+            require(digest(folder/leaf)==value,'Changed after unpacking: '+leaf)
+    print('PASS',len(wanted),name,'files match the archive',flush=True)
 
 def baseline():
     path=KIT/'Evidence/avatar-78.json'
@@ -99,7 +116,7 @@ def assemble():
             changed.append(name)
     native=json.loads((PROGRAMS/'native-build.json').read_bytes())
     for name,place in PLACES.items():
-        require(digest(PROGRAMS/name)==native['programs'][name]['unsigned_sha256'],name)
+        require(digest(PROGRAMS/name)==native['programs'][name]['unsigned_sha256']==source['programs'][name],'Not the tested '+name)
         shutil.copyfile(PROGRAMS/name,APP/place)
     notices(source)
     (WORK/'Companion/changes.json').write_text(json.dumps(dict(python=difference,modules=changed),indent=2),encoding='utf8')

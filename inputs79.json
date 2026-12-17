@@ -13,5 +13,14 @@
   "sha256": "f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48",
   "folder": "inputs/ffmpeg/extracted/ffmpeg-9.1-full_build/bin",
   "ships": false
+ },
+ "tools": {
+  "avatar_payload.py": "bea0a97afceaa0a713a40489a631b6861ded2a378994c0c96a05af8b6bdc1d6a",
+  "sign_windows.py": "82b6a4cdfa926ec2abbc5fa549486e2b63abf9575f71845e69acb6644d45bc43"
+ },
+ "programs": {
+  "OpenStage Avatar.exe": "253adffd523b13f7789f09843ea7c906baf66d861209fd2b0fd4fcbd90163bee",
+  "standard.exe": "d6ab74c0a01891415e17e9e48c3b8fb0b64feae8c58512b3ffa3eae5598f2216",
+  "soft-neutral.exe": "c90654b7c63928e21a982d7aa2c1c7a06aea3078fadcde1f2cc697493bfd4868"
  }
 }

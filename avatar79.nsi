@@ -1,6 +1,9 @@
 ; SPDX-License-Identifier: Apache-2.0
 ; The OpenStage Avatar installer, for one Windows account, with no administrator rights. installer79.py gives the defines and files79.nsh.
 Unicode true
+!ifdef PLUGINS
+  !addplugindir /x86-unicode "${PLUGINS}"  ; signed copies of the two NSIS plugins this setup uses
+!endif
 !include "${FILES}"
 !include MUI2.nsh
 !include LogicLib.nsh
