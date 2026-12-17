@@ -8,7 +8,7 @@
 Signing goes between assemble and finalize, because the manifest, catalog and index hold the hashes of the signed programs.
 Inputs are in inputs79.json: exact folders with the SHA-256 of the archive each one came from."""
 from pathlib import Path
-import fnmatch,hashlib,json,re,shutil,subprocess as sp,sys
+import fnmatch,hashlib,json,re,shutil,subprocess as sp,sys,zipfile
 import pathcheck77
 
 ROOT=Path(__file__).resolve().parent
@@ -117,13 +117,19 @@ def notices(source):
     everything=squash('\n'.join(r['text'] for r in rows))
     pattern=re.compile(r'^(?:licen[cs]es?|notice|copying|authors|copyright)(?:[._-]|$)|_licen[cs]e\.txt$',re.I)
     added=[]
+    texts=[]
     for name in names(APP):
         leaf=Path(name).name
-        if not pattern.search(leaf) or leaf.endswith(('.py','.pyi','.exe','.dll')):continue
-        text=(APP/name).read_bytes().decode('utf-8-sig').strip()
+        if pattern.search(leaf) and not leaf.endswith(('.py','.pyi','.exe','.dll')):texts.append((name,(APP/name).read_bytes()))
+    # Tcl and Tk keep their license inside the script library at the end of each DLL.
+    for dll,member in (('tcl90.dll','tcl_library/license.terms'),('tcl9tk90.dll','tk_library/license.terms')):
+        with zipfile.ZipFile(APP/PYTHON/'DLLs'/dll) as z:texts.append((PYTHON+'DLLs/'+dll+'!/'+member,z.read(member)))
+    for name,raw in texts:
+        leaf=Path(name).name
+        text=raw.decode('utf-8-sig').strip()
         require(text and '\0' not in text,name)
         if squash(text) not in everything:
-            label='Python desktop' if name.startswith(PYTHON) else 'Runtime'
+            label='Tcl/Tk' if '.dll!/' in name else 'Python desktop' if name.startswith(PYTHON) else 'Runtime'
             rows.append(dict(name=label+' / '+leaf,version='',role='Additional notices',text=name+'\n\n'+text))
             everything+=' '+squash(text)
             added.append(name)
