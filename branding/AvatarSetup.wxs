@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi"
+     xmlns:bal="http://schemas.microsoft.com/wix/BalExtension">
+  <Bundle Name="$(var.ProductName)" Manufacturer="OpenStage Author"
+          Version="$(var.ProductVersion)" UpgradeCode="$(var.BundleUpgradeCode)"
+          IconSourceFile="$(var.BrandDir)\OpenStage_Avatar.ico"
+          Compressed="yes" DisableModify="yes">
+    <BootstrapperApplicationRef Id="WixStandardBootstrapperApplication.RtfLicense">
+      <bal:WixStandardBootstrapperApplication
+          LicenseFile="$(var.LicenseFile)" LogoFile="$(var.BrandDir)\64x64.png"
+          SuppressOptionsUI="yes" SuppressRepair="yes" />
+    </BootstrapperApplicationRef>
+    <Chain>
+      <MsiPackage Id="AvatarPackage" SourceFile="$(var.PackagePath)"
+                  Compressed="yes" Visible="no" Vital="yes" />
+    </Chain>
+  </Bundle>
+</Wix>

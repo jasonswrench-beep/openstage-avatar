@@ -1,0 +1,18 @@
+{
+  "espeakng-loader-0.2.4.txt": {
+    "source": "https://github.com/thewh1teagle/espeakng-loader/blob/0ddc87adf77e5850d7eeb542ac8a87d421b64daa/LICENSE",
+    "git_blob": "e9f09c0360f9bdaf4f3ea4d3bb30af71d949a701"
+  },
+  "tokenizers-0.23.3.txt": {
+    "source": "https://github.com/huggingface/tokenizers/blob/301277072263fb3830eb66eec7e47adadf76f1dc/LICENSE",
+    "git_blob": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  "GPL-3.0.txt": {
+    "source": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING",
+    "git_blob": "94a9ed024d3859793618152ea559a168bbcbb5e2"
+  },
+  "espeak-ng-BSD2.txt": {
+    "source": "https://github.com/espeak-ng/espeak-ng/blob/1.52.0/COPYING.BSD2",
+    "git_blob": "fb5ced2e1d81f7bdf4f4bf32c886b6476ca8b534"
+  }
+}

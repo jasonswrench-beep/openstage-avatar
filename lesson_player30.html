@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>@@COURSE@@ · OpenStage</title>
+<style>
+:root{color-scheme:light;--ink:#0c1a2e;--muted:#465c70;--green:#10685c;--pale:#dcf5ed;--line:#dbe4e9}
+*{box-sizing:border-box}body{margin:0;background:#f1f5f7;color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+header{background:var(--ink);color:white}header div,main{max-width:1500px;margin:auto;padding:0 clamp(16px,4vw,68px)}
+header div{display:flex;align-items:center;height:70px;gap:12px;font-size:22px;letter-spacing:-.5px}
+header small{margin-left:auto;font-size:14px;color:#bcd0dd;letter-spacing:0}header svg{width:32px}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:-.03em;line-height:1.15;margin:32px 0 24px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(335px,1fr);gap:22px;align-items:start}
+.panel{background:white;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 3px 16px #15385508}
+video{display:block;aspect-ratio:16/9;width:100%;background:var(--ink)}
+#subtitle{background:var(--ink);color:white;text-align:center;line-height:1.4;padding:8px 16px 12px;min-height:4.1em}
+button,select,input,a{font:inherit;color:inherit}
+button,select,a{cursor:pointer}button{border:0;background:transparent;text-align:left}
+:focus-visible{outline:3px solid #1472c9;outline-offset:-3px}
+.tools,.tabs,.downloads{display:flex;align-items:center;gap:12px;padding:14px 20px;flex-wrap:wrap}
+.tools{border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.tools label{margin-left:auto}.tools select{padding:6px;border-radius:6px;border:1px solid var(--line);background:white}
+.tools button,.downloads a{font-weight:600;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:6px}
+.notes{padding:20px 26px 24px;overflow-wrap:anywhere}
+.notes small{color:var(--green);font-weight:700;letter-spacing:.09em;font-size:12px;text-transform:uppercase}
+h2{font-size:23px;line-height:1.25;margin:7px 0 0;letter-spacing:-.02em}p,ol{margin:10px 0 0;color:var(--muted)}
+.tabs{padding:0 12px;border-bottom:1px solid var(--line);gap:8px}
+.tabs button{padding:19px 9px 15px;border-bottom:4px solid transparent;color:var(--muted);font-weight:600}
+.tabs button[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.list{padding:10px;max-height:65vh;overflow:auto;scrollbar-width:thin}
+.list button{display:grid;grid-template-columns:48px 1fr;gap:10px;width:100%;padding:15px 12px;border-radius:9px;line-height:1.4}
+.list button:hover{background:#f1f6f8}.list button[aria-current=true]{background:var(--pale);color:#084f44}
+time{font-size:14px;color:var(--green);font-variant-numeric:tabular-nums;font-weight:600}
+.list span{overflow-wrap:anywhere}.list small{display:block;color:var(--muted);margin-top:4px;font-size:14px}
+#search{width:calc(100% - 32px);padding:10px 12px;margin:16px 16px 0;border-radius:8px;border:1px solid #8296a4}
+#empty{margin:10px 20px 20px}#status{padding:10px 16px;background:#fff0e4;color:#7a3400}
+.downloads{padding:18px 0 32px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.list{max-height:48vh}header div{height:58px}h1{margin:22px 0 16px}.notes{padding:18px}.tools{padding:12px;gap:8px}}
+@media(max-width:620px){.tools{display:grid;grid-template-columns:1fr 1fr;font-size:14px;gap:5px 9px}.tools button{padding:6px 0}.tools label{display:none}.tools select{max-width:100%}header small{font-size:12px}.downloads{gap:6px}}
+</style>
+</head>
+<body>
+<header><div><svg aria-hidden="true" viewBox="0 0 34 36" fill="none" stroke="#88e4cf" stroke-linecap="round" stroke-width="4"><path d="M3 15v6M10 10v16M24 8v20M31 13v10"/><path stroke="#ffab91" d="M17 3v30"/></svg><strong>OpenStage</strong><small>AI presenter</small></div></header>
+<main>
+<h1>@@COURSE@@</h1>
+<!-- tracking-panel -->
+<div class="grid">
+<section aria-label="Lesson">
+<div class="panel">
+<video id="video" aria-label="@@COURSE@@" controls playsinline preload="auto"></video>
+<div id="subtitle" hidden></div>
+<noscript>Enable JavaScript to play this offline lesson.</noscript>
+<div id="status" role="alert" hidden></div>
+<div class="tools">
+<span id="count"></span>
+<button id="again">Replay chapter</button>
+<button id="cc" aria-pressed="true" hidden>Captions on</button>
+<label for="speed">Speed</label>
+<select id="speed" aria-label="Playback speed"><option>0.5×</option><option>0.75×</option><option selected>1×</option><option>1.25×</option><option>1.5×</option><option>2×</option></select>
+</div>
+<section class="notes" aria-label="Current card"><small id="section"></small><h2 id="headline"></h2><p id="detail"></p><ol id="steps"></ol></section>
+</div>
+<div class="downloads">Save a copy <a id="movieLink" download="lesson.mp4">Video</a><a id="ccLink" download="captions.vtt">Captions</a><a id="textLink" download="transcript.txt">Transcript</a></div>
+</section>
+<aside class="panel" aria-label="Lesson navigation">
+<div class="tabs"><button id="chapters" aria-pressed="true" aria-controls="chapterList">Chapters</button><button id="transcript" aria-pressed="false" aria-controls="spoken">Transcript</button></div>
+<div class="list" id="chapterList"></div>
+<div id="spoken" hidden>
+<input type="search" id="search" placeholder="Find a word or phrase" aria-label="Search transcript">
+<div class="list" id="cueList"></div><p id="empty" hidden role="status">No matching lines.</p>
+</div>
+</aside>
+</div>
+</main>
+<script id="lesson" type="application/json">@@DATA@@</script>
+<script type="application/octet-stream" id="movie">@@MOVIE@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const v=$('video'), data=JSON.parse($('lesson').textContent);
+const {chapters,cues}=data;
+const small=matchMedia('(max-width: 620px)');
+let showCC=true,captionTrack;
+function arrangeCaptions(){
+ const separate=small.matches && !document.fullscreenElement;
+ $('cc').hidden=!separate;
+ $('cc').textContent=showCC?'Captions on':'Captions off';
+ $('cc').setAttribute('aria-pressed',String(showCC));
+ if(captionTrack)captionTrack.mode=separate?'hidden':showCC?'showing':'disabled';
+ $('subtitle').hidden=!separate||!showCC;
+}
+$('cc').onclick=()=>{showCC=!showCC;arrangeCaptions()};
+small.addEventListener('change',arrangeCaptions);
+document.addEventListener('fullscreenchange',arrangeCaptions);
+const url=(parts,type)=>URL.createObjectURL(new Blob(parts,{type}));
+function loadVideo(){
+ const node=$('movie'),raw=node.textContent,parts=[];
+ if(data.tracking){
+  v.src=$('movieLink').href='lesson.mp4';
+ }else{
+ for(let n=0;n<raw.length;n+=524288){
+  const chunk=atob(raw.slice(n,n+524288)),bytes=new Uint8Array(chunk.length);
+  for(let i=0;i<chunk.length;i++)bytes[i]=chunk.charCodeAt(i);
+  parts.push(bytes);
+ }
+ v.src=$('movieLink').href=url(parts,'video/mp4');
+ }
+ node.remove();
+ const cc=document.createElement('track');
+ cc.kind='captions';cc.label='English';cc.srclang='en';cc.default=true;
+ cc.src=$('ccLink').href=url([data.vtt],'text/vtt');
+ v.append(cc);
+ captionTrack=cc.track;
+ arrangeCaptions();
+ v.textTracks.addEventListener('change',()=>{
+  if(!$('cc').hidden)$('subtitle').hidden=!showCC||captionTrack.mode==='showing';
+  else showCC=captionTrack.mode==='showing';
+ });
+ $('textLink').href=url([document.querySelector('h1').textContent+'\n\n'+cues.map(c=>clock(c.start)+'  '+c.text).join('\n')+'\n'],'text/plain;charset=utf-8');
+}
+function clock(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
+function status(text){$('status').textContent=text;$('status').hidden=false}
+function playAt(start){
+ v.currentTime=start;
+ v.play().catch(err=>{if(err.name!=='AbortError')status('Use the video controls to start playback.')});
+}
+function row(list,point,title,extra){
+ const b=document.createElement('button'),t=document.createElement('time'),s=document.createElement('span');
+ t.textContent=clock(point.start);
+ s.textContent=title;
+ if(extra){const small=document.createElement('small');small.textContent=extra;s.append(small)}
+ b.append(t,s);b.addEventListener('click',()=>playAt(point.start));$(list).append(b);return b;
+}
+const nav=chapters.map(c=>row('chapterList',c,c.section,c.title));
+const lines=cues.map(c=>row('cueList',c,c.text));
+let active=-1,spoken=-1;
+function mark(rows,i){rows.forEach((r,k)=>r.setAttribute('aria-current',String(k===i)))}
+function sync(time){
+ const t=typeof time==='number'?time:v.currentTime;
+ let index=0;
+ while(index+1<chapters.length && chapters[index+1].start<=t+1e-6)index++;
+ if(index!==active){
+  active=index;mark(nav,index);
+  const c=chapters[index];
+  $('count').textContent='Chapter '+(index+1)+' of '+chapters.length;
+  $('section').textContent=c.section;$('headline').textContent=c.title;
+  $('detail').textContent=c.detail;$('detail').hidden=!c.detail;
+  $('steps').replaceChildren(...c.steps.map(step=>{const li=document.createElement('li');li.textContent=step;return li}));
+  $('steps').hidden=!c.steps.length;
+ }
+ const cue=cues.findIndex(c=>t>=c.start && t<c.end);
+ if(cue!==spoken){spoken=cue;mark(lines,cue);$('subtitle').textContent=cue<0?'':cues[cue].text}
+}
+function view(show){
+ $('chapters').setAttribute('aria-pressed',String(!show));$('transcript').setAttribute('aria-pressed',String(show));
+ $('chapterList').hidden=show;$('spoken').hidden=!show;
+ if(show)$('search').focus();
+}
+$('chapters').onclick=()=>view(false);$('transcript').onclick=()=>view(true);
+$('search').oninput=()=>{
+ const q=$('search').value.trim().toLocaleLowerCase();
+ lines.forEach((b,i)=>b.hidden=!cues[i].text.toLocaleLowerCase().includes(q));
+ $('empty').hidden=lines.some(b=>!b.hidden);
+};
+$('speed').onchange=()=>v.playbackRate=parseFloat($('speed').value);
+$('again').onclick=()=>playAt(chapters[active].start);
+for(const event of ['timeupdate','seeking','seeked','loadedmetadata','ended'])v.addEventListener(event,sync);
+if(v.requestVideoFrameCallback){
+ const update=(now,frame)=>{
+  if(!v.seeking && !v.paused && Math.abs(frame.mediaTime-v.currentTime)<0.06)sync(frame.mediaTime);
+  v.requestVideoFrameCallback(update);
+ };
+ v.requestVideoFrameCallback(update);
+}
+v.onerror=()=>status('This browser could not play the video. Save the MP4 below to open it in a video player.');
+v.onplaying=()=>$('status').hidden=true;
+sync();
+try{loadVideo()}catch(e){status('Could not load the embedded video. Open the full lesson in a modern browser.')}
+</script>
+<!-- tracking-runtime -->
+</body></html>

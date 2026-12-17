@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenStage Avatar · Motion review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#091424;color:#f7f7f2;font:16px/1.45 "Segoe UI",sans-serif}main{max-width:1320px;margin:auto;padding:20px 3vw 50px}header,nav,.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}header span,small{color:#88e4cf;letter-spacing:.09em;font-weight:650}h1{font-size:clamp(21px,3vw,32px);margin:0}h2{font-size:19px}p{color:#c4d2e1;margin:12px 0}button,select,input,textarea{font:inherit;color:inherit;border:1px solid #4c657e;background:#15263c;border-radius:7px;padding:8px 13px}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffab91}button:hover{border-color:#88e4cf}button[aria-pressed=true],#save{background:#88e4cf;color:#0c1a2e;border-color:#88e4cf;font-weight:650}nav{margin-top:16px}video{display:block;margin:15px auto 12px;width:100%;max-height:62vh;background:#030911;border-radius:9px}#cues button{padding:6px 11px;font-size:14px}output{color:#ffba9f;font-variant-numeric:tabular-nums}section{border-top:1px solid #35475c;margin-top:21px}label{display:grid;gap:5px;font-size:15px;flex:1;min-width:150px}textarea{width:100%;min-height:76px;margin-bottom:10px}#status{color:#ffc1aa}#tools{margin-top:14px}a{color:#88e4cf}select{max-width:100%}
+</style></head><body><main>
+<header><h1>OpenStage Avatar</h1><span>MOTION REVIEW &nbsp; / &nbsp; 18</span></header>
+<nav id="tabs" aria-label="Video"></nav><p id="hint"></p>
+<video controls playsinline preload="metadata" id="v" aria-label="Selected review video"></video>
+<div id="status" role="status"></div><div class="row" id="cues"></div>
+<div id="tools" class="row"><button id="back">−1 frame</button><button id="next">+1 frame</button><button id="slow">Half speed</button><button id="mark">Mark distraction</button><output id="time"></output></div>
+<section><h2>Review notes</h2><p>Watch once at normal speed. Mark the first distracting word, then replay the passage. Rate the delivery you prefer from 1 (unusable) to 5 (ready for a course).</p>
+<div class="row" id="scores"><label>Preferred delivery<select id="choice"><option>Undecided</option><option>Conversational</option><option>Expressive</option><option>Neither yet</option></select></label></div>
+<p><label>What caught your eye?<textarea id="notes" placeholder="Word, timestamp, and what you noticed"></textarea></label></p>
+<div class="row"><button id="save">Download notes</button><span>Notes stay on this page until you download them.</span></div></section>
+<script>
+const clips=[
+ ['Compare deliveries','OpenStage_16_Review.mp4','Left is conversational, center is expressive, and right is the supplied HeyGen reference. All three share one soundtrack.',[['Peter Piper',0],['Brown cow',196],['Five and velvet',285],['Blue and moon',390],['Father',498],['Rapid transitions',602]]],
+ ['Watch the lesson','OpenStage_18_Feedback.mp4','Watch the presenter during the questions and pauses. Use the player’s captions menu for English subtitles.',[['Opening',0],['Situation',572],['Observation',727],['Effect',922],['Invitation',1146],['Practice',1587]]],
+ ['Check six portraits','OpenStage_18_Portraits.mp4','All six people use the same recording. Check each mouth corner, beard and chin as the speaker moves.',[['Opening',0],['Question',139],['Advice',272],['Example',401],['Pause',541]]]
+];
+const el=id=>document.getElementById(id),v=el('v');
+let active=0;
+function control(parent,label,action){let b=document.createElement('button');b.textContent=label;b.onclick=action;el(parent).append(b);return b}
+function jump(sec){if(!Number.isFinite(v.duration))return;v.pause();v.currentTime=Math.max(0,Math.min(v.duration-.001,sec))}
+function loadClip(i){
+ active=i;el('hint').textContent=clips[i][2];el('status').textContent='';
+ [...el('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ el('cues').replaceChildren();for(const [label,f] of clips[i][3])control('cues',label,()=>{jump(f/30);v.play().catch(()=>{})});
+ v.src=clips[i][1];v.playbackRate=1;el('slow').textContent='Half speed';
+}
+clips.forEach((c,i)=>control('tabs',c[0],()=>loadClip(i)));
+v.onerror=()=>el('status').textContent='Place '+clips[active][1]+' beside this HTML file, then reopen the page.';
+v.ontimeupdate=()=>el('time').textContent=v.currentTime.toFixed(2)+' s';
+el('back').onclick=()=>jump((Math.floor(v.currentTime*30+.0001)-1+.5)/30);
+el('next').onclick=()=>jump((Math.floor(v.currentTime*30+.0001)+1+.5)/30);
+el('slow').onclick=()=>{v.playbackRate=v.playbackRate===1?.5:1;el('slow').textContent=v.playbackRate===1?'Half speed':'Normal speed'};
+el('mark').onclick=()=>{v.pause();const n=el('notes');n.value+=(n.value?'\n':'')+clips[active][0]+' · '+v.currentTime.toFixed(2)+' s   ';n.focus()};
+const scores={};
+for(const name of ['Speech contacts','Fluidity','Identity','Facial coordination']){
+ const l=document.createElement('label'),s=document.createElement('select');l.textContent=name;
+ for(const value of ['Unrated',1,2,3,4,5])s.add(new Option(value,value));
+ l.append(s);el('scores').append(l);scores[name]=s;
+}
+el('save').onclick=()=>{
+ const lines=['OpenStage Avatar 18',new Date().toLocaleString(),el('choice').value,...Object.entries(scores).map(([k,s])=>k+'   '+s.value),'',el('notes').value];
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));a.download='Avatar_review.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+loadClip(0);
+</script></main></body></html>

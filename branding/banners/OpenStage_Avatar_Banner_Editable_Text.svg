@@ -1,0 +1,344 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" version="1.1" role="img" aria-labelledby="title description">
+  <title id="title">OpenStage Avatar - OpenStage Suite repository banner</title>
+  <desc id="description">OpenStage Avatar. Turn your script into a video with a talking avatar. Navy banner with the established product icon and accent color. 1280 by 640 pixels.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#13263F"/>
+      <stop offset="100%" stop-color="#0B172A"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1280" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9296"/>
+      <stop offset="16.6667%" stop-color="#FFA861"/>
+      <stop offset="33.3333%" stop-color="#FFCD28"/>
+      <stop offset="50%" stop-color="#20D6D0"/>
+      <stop offset="66.6667%" stop-color="#6CADFF"/>
+      <stop offset="83.3333%" stop-color="#9CA5FF"/>
+      <stop offset="100%" stop-color="#B18FFC"/>
+    </linearGradient>
+    <linearGradient id="suite-rule" x1="426" y1="0" x2="510" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF9296"/>
+      <stop offset="16.6667%" stop-color="#FFA861"/>
+      <stop offset="33.3333%" stop-color="#FFCD28"/>
+      <stop offset="50%" stop-color="#20D6D0"/>
+      <stop offset="66.6667%" stop-color="#6CADFF"/>
+      <stop offset="83.3333%" stop-color="#9CA5FF"/>
+      <stop offset="100%" stop-color="#B18FFC"/>
+    </linearGradient>
+  </defs>
+  <g id="Background">
+    <rect width="1280" height="640" fill="url(#background)"/>
+    <path d="M1060 0 H1280 V640 H1182 L876 0 Z" fill="#61EBF6" opacity=".035"/>
+    <path d="M1148 0 L1280 276" fill="none" stroke="#61EBF6" stroke-width="2" opacity=".12"/>
+    <rect x="0" y="632" width="1280" height="8" fill="url(#rainbow)"/>
+  </g>
+  <g id="Suite_Branding">
+    <svg x="80" y="82" width="38" height="38" viewBox="0 0 1024 1024" overflow="visible"><defs>
+    <style>
+      .suite-header-st0 {
+        fill: url(#suite-header-linear-gradient2);
+      }
+
+      .suite-header-st1 {
+        fill: url(#suite-header-linear-gradient10);
+      }
+
+      .suite-header-st2 {
+        fill: url(#suite-header-linear-gradient21);
+      }
+
+      .suite-header-st3 {
+        fill: url(#suite-header-linear-gradient1);
+      }
+
+      .suite-header-st4 {
+        fill: url(#suite-header-linear-gradient9);
+      }
+
+      .suite-header-st5 {
+        fill: url(#suite-header-linear-gradient18);
+      }
+
+      .suite-header-st6 {
+        fill: url(#suite-header-linear-gradient8);
+      }
+
+      .suite-header-st7 {
+        fill: url(#suite-header-linear-gradient11);
+      }
+
+      .suite-header-st8 {
+        fill: url(#suite-header-linear-gradient16);
+      }
+
+      .suite-header-st9 {
+        fill: url(#suite-header-linear-gradient19);
+      }
+
+      .suite-header-st10 {
+        fill: url(#suite-header-linear-gradient12);
+      }
+
+      .suite-header-st11 {
+        fill: url(#suite-header-linear-gradient7);
+      }
+
+      .suite-header-st12 {
+        fill: url(#suite-header-linear-gradient20);
+      }
+
+      .suite-header-st13 {
+        fill: url(#suite-header-linear-gradient4);
+      }
+
+      .suite-header-st14 {
+        fill: url(#suite-header-linear-gradient14);
+      }
+
+      .suite-header-st15 {
+        fill: url(#suite-header-linear-gradient5);
+      }
+
+      .suite-header-st16 {
+        fill: url(#suite-header-linear-gradient3);
+      }
+
+      .suite-header-st17 {
+        fill: url(#suite-header-linear-gradient15);
+      }
+
+      .suite-header-st18 {
+        fill: url(#suite-header-linear-gradient17);
+      }
+
+      .suite-header-st19 {
+        fill: url(#suite-header-linear-gradient6);
+      }
+
+      .suite-header-st20 {
+        fill: url(#suite-header-linear-gradient13);
+      }
+
+      .suite-header-st21 {
+        fill: url(#suite-header-linear-gradient);
+      }
+    </style>
+    <linearGradient id="suite-header-linear-gradient" x1="82.04" y1="1087.44" x2="850.04" y2="63.44" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#102037"/>
+      <stop offset="1" stop-color="#0b172a"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient1" x1="200.65" y1="441.87" x2="910.15" y2="123.5" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient2" x1="190.47" y1="420.39" x2="900.97" y2="101.57" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient3" x1="96.63" y1="210.05" x2="806.13" y2="-108.32" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient4" x1="56.32" y1="120.21" x2="765.82" y2="-198.15" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient5" x1="140.4" y1="307.58" x2="849.9" y2="-10.78" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient6" x1="96.69" y1="210.17" x2="806.19" y2="-108.19" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient7" x1="177.75" y1="390.82" x2="887.25" y2="72.46" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient8" x1="134.04" y1="293.41" x2="843.54" y2="-24.95" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient9" x1="207.92" y1="458.07" x2="917.42" y2="139.7" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient10" x1="167.61" y1="368.23" x2="877.11" y2="49.87" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fff9ed"/>
+      <stop offset="1" stop-color="#eadfc9"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient11" x1="512.12" y1="959.41" x2="512.12" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient12" x1="173.29" y1="959.41" x2="173.29" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient13" x1="272.21" y1="959.41" x2="272.21" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient14" x1="127.81" y1="959.41" x2="127.81" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient15" x1="123.26" y1="959.41" x2="123.26" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient16" x1="208.54" y1="959.41" x2="208.54" y2="296.8" gradientTransform="translate(0 1026) scale(1 -1)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient17" x1="-800.95" y1="959.41" x2="-800.95" y2="296.8" gradientTransform="translate(50 1026) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient18" x1="-702.03" y1="959.41" x2="-702.03" y2="296.8" gradientTransform="translate(50 1026) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient19" x1="-846.43" y1="959.41" x2="-846.43" y2="296.8" gradientTransform="translate(50 1026) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient20" x1="-850.98" y1="959.41" x2="-850.98" y2="296.8" gradientTransform="translate(50 1026) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+    <linearGradient id="suite-header-linear-gradient21" x1="-765.71" y1="959.41" x2="-765.71" y2="296.8" gradientTransform="translate(50 1026) rotate(-180)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff9296"/>
+      <stop offset=".16" stop-color="#ffa861"/>
+      <stop offset=".32" stop-color="#ffcd28"/>
+      <stop offset=".5" stop-color="#20d6d0"/>
+      <stop offset=".68" stop-color="#6cadff"/>
+      <stop offset=".84" stop-color="#9ca5ff"/>
+      <stop offset="1" stop-color="#b18ffc"/>
+    </linearGradient>
+  </defs>
+  <g xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" id="suite-header-Symbol" inkscape:label="Rainbow theater and people">
+    <g id="suite-header-Stage" inkscape:label="Open theater stage">
+      <path id="suite-header-stage-surface" class="suite-header-st3" d="M277.9,671.49h468.45l106.88,56.85H171.02l106.88-56.85Z"/>
+      <rect id="suite-header-stage-front" class="suite-header-st0" x="39.12" y="726.07" width="946" height="47.75" rx="14" ry="14"/>
+    </g>
+    <g id="suite-header-Audience" inkscape:label="People in the foreground">
+      <g id="suite-header-person-1" inkscape:label="Audience member 1">
+        <circle id="suite-header-head-1" class="suite-header-st16" cx="180.11" cy="853.41" r="39.8"/>
+        <path id="suite-header-shoulders-1" class="suite-header-st13" d="M98.25,994.4v-34.11c0-31.84,17.43-47.75,52.3-47.75h59.12c34.87,0,52.3,15.92,52.3,47.75v34.11H98.25Z"/>
+      </g>
+      <g id="suite-header-person-2" inkscape:label="Audience member 2">
+        <circle id="suite-header-head-2" class="suite-header-st15" cx="400.69" cy="835.22" r="39.8"/>
+        <path id="suite-header-shoulders-2" class="suite-header-st19" d="M318.83,994.4v-52.3c0-31.84,17.43-47.75,52.3-47.75h59.12c34.87,0,52.3,15.92,52.3,47.75v52.3h-163.73Z"/>
+      </g>
+      <g id="suite-header-person-3" inkscape:label="Audience member 3">
+        <circle id="suite-header-head-3" class="suite-header-st11" cx="623.55" cy="835.22" r="39.8"/>
+        <path id="suite-header-shoulders-3" class="suite-header-st6" d="M541.68,994.4v-52.3c0-31.84,17.43-47.75,52.3-47.75h59.12c34.87,0,52.3,15.92,52.3,47.75v52.3h-163.73Z"/>
+      </g>
+      <g id="suite-header-person-4" inkscape:label="Audience member 4">
+        <circle id="suite-header-head-4" class="suite-header-st4" cx="844.13" cy="853.41" r="39.8"/>
+        <path id="suite-header-shoulders-4" class="suite-header-st1" d="M762.27,994.4v-34.11c0-31.84,17.43-47.75,52.3-47.75h59.12c34.87,0,52.3,15.92,52.3,47.75v34.11h-163.73Z"/>
+      </g>
+    </g>
+    <g id="suite-header-Curtains" inkscape:label="Draped rainbow curtains">
+      <rect id="suite-header-top-valance" class="suite-header-st7" x="39.12" y="66.59" width="946" height="61.53" rx="18" ry="18"/>
+      <g id="suite-header-curtain-left" inkscape:label="Left curtain">
+        <path id="suite-header-left-upper-drape" class="suite-header-st10" d="M57.31,158.89h231.95c-13.64,141.99-59.12,255.57-154.63,326.57H57.31V158.89Z"/>
+        <path id="suite-header-left-upper-fold" class="suite-header-st20" d="M316.55,158.89h61.4c-13.64,137.25-54.58,274.51-179.65,326.57h-31.84c88.69-68.63,134.17-184.58,150.09-326.57Z"/>
+        <path id="suite-header-left-tieback" class="suite-header-st14" d="M68.68,502.02h118.25c6.28,0,11.37,5.3,11.37,11.83h0c0,6.53-5.09,11.83-11.37,11.83h-118.25c-6.28,0-11.37-5.3-11.37-11.83h0c0-6.53,5.09-11.83,11.37-11.83Z"/>
+        <path id="suite-header-left-lower-drape" class="suite-header-st17" d="M57.31,542.25h68.22c36.38,52.06,54.58,120.69,63.67,186.95H57.31v-186.95Z"/>
+        <path id="suite-header-left-lower-fold" class="suite-header-st8" d="M152.82,542.25h45.48c35.25,52.06,56.85,120.69,65.95,186.95h-47.75c-9.1-66.26-29.56-134.89-63.67-186.95Z"/>
+      </g>
+      <g id="suite-header-curtain-right" inkscape:label="Right curtain">
+        <path id="suite-header-right-upper-drape" class="suite-header-st18" d="M966.93,158.89h-231.95c13.64,141.99,59.12,255.57,154.63,326.57h77.32V158.89Z"/>
+        <path id="suite-header-right-upper-fold" class="suite-header-st5" d="M707.69,158.89h-61.4c13.64,137.25,54.58,274.51,179.65,326.57h31.84c-88.69-68.63-134.17-184.58-150.09-326.57Z"/>
+        <path id="suite-header-right-tieback" class="suite-header-st9" d="M955.56,502.02h-118.25c-6.28,0-11.37,5.3-11.37,11.83h0c0,6.53,5.09,11.83,11.37,11.83h118.25c6.28,0,11.37-5.3,11.37-11.83h0c0-6.53-5.09-11.83-11.37-11.83Z"/>
+        <path id="suite-header-right-lower-drape" class="suite-header-st12" d="M966.93,542.25h-68.22c-36.38,52.06-54.58,120.69-63.67,186.95h131.89v-186.95Z"/>
+        <path id="suite-header-right-lower-fold" class="suite-header-st2" d="M871.42,542.25h-45.48c-35.25,52.06-56.85,120.69-65.95,186.95h47.75c9.1-66.26,29.56-134.89,63.67-186.95Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
+    <text x="136" y="108" font-family="Nimbus Sans, Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#CCD6E5" letter-spacing="2.8" data-weight="bold">OPENSTAGE SUITE</text>
+  </g>
+  <g id="Product_Icon">
+    <svg x="80" y="186" width="292" height="292" viewBox="0 0 1024 1024"><defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="768" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#102037"/>
+      <stop offset="1" stop-color="#0B172A"/>
+    </linearGradient>
+    <linearGradient id="avatar" x1="320" y1="144" x2="570" y2="825" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#61F6FA"/>
+      <stop offset="1" stop-color="#13E3F4"/>
+    </linearGradient>
+  </defs>
+  <rect id="Tile" width="1024" height="1024" rx="164" fill="url(#navy)"/>
+  <g id="Symbol" stroke="url(#avatar)" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="speaker" d="M217 682 C237 570 141 537 141 406 C141 261 254 149 402 149 C551 149 634 268 620 397 C618 419 624 427 641 453 L671 497 C681 513 679 523 660 530 L641 537 C630 541 629 547 633 558 L640 576 Q645 589 632 593 L602 604 Q595 607 604 613 L623 627 Q637 637 626 650 C619 658 617 663 617 677 C617 715 590 736 555 736 C529 737 509 729 492 732 C454 737 424 781 421 847"/>
+    <path id="speech" d="M749 530 C786 569 786 630 749 669 M797 493 C851 550 851 651 797 706 M846 455 C919 530 919 669 846 744"/>
+  </g>
+</svg>
+
+    <rect x="80" y="186" width="292" height="292" rx="46.765625" fill="none" stroke="#61EBF6" stroke-width="1.5" stroke-opacity=".22"/>
+  </g>
+  <g id="Product_Name_and_Description">
+    <text x="424" y="291" font-family="Nimbus Sans, Arial, Helvetica, sans-serif" font-size="78" font-weight="700" fill="#FFF9ED" letter-spacing="0" data-weight="bold">OpenStage Avatar</text>
+    <rect x="426" y="321" width="84" height="5" rx="2.5" fill="#61EBF6"/>
+    <text x="424" y="382" font-family="Nimbus Sans, Arial, Helvetica, sans-serif" font-size="29" font-weight="400" fill="#CCD6E5" letter-spacing="0" data-weight="regular">Turn your script into a video</text>
+    <text x="424" y="422" font-family="Nimbus Sans, Arial, Helvetica, sans-serif" font-size="29" font-weight="400" fill="#CCD6E5" letter-spacing="0" data-weight="regular">with a talking avatar.</text>
+  </g>
+  <g id="Product_Category">
+    <circle cx="88" cy="544" r="5" fill="#61EBF6"/>
+    <text x="106" y="551" font-family="Nimbus Sans, Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#61EBF6" letter-spacing="2" data-weight="bold">AVATAR VIDEO</text>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title description">
+  <title id="title">OpenStage Avatar</title>
+  <desc id="description">A right-facing profile in cyan outline with three sound waves.</desc>
+  <defs>
+    <linearGradient id="navy" x1="0" y1="0" x2="768" y2="1024" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#102037"/>
+      <stop offset="1" stop-color="#0B172A"/>
+    </linearGradient>
+    <linearGradient id="avatar" x1="320" y1="144" x2="570" y2="825" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#61F6FA"/>
+      <stop offset="1" stop-color="#13E3F4"/>
+    </linearGradient>
+  </defs>
+<g id="Symbol" stroke="url(#avatar)" stroke-width="21" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="speaker" d="M217 682 C237 570 141 537 141 406 C141 261 254 149 402 149 C551 149 634 268 620 397 C618 419 624 427 641 453 L671 497 C681 513 679 523 660 530 L641 537 C630 541 629 547 633 558 L640 576 Q645 589 632 593 L602 604 Q595 607 604 613 L623 627 Q637 637 626 650 C619 658 617 663 617 677 C617 715 590 736 555 736 C529 737 509 729 492 732 C454 737 424 781 421 847"/>
+    <path id="speech" d="M749 530 C786 569 786 630 749 669 M797 493 C851 550 851 651 797 706 M846 455 C919 530 919 669 846 744"/>
+  </g>
+</svg>
