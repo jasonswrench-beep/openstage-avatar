@@ -59,7 +59,9 @@ def python_files(source):
     """The files Avatar takes from the publisher's full desktop archive, by their place in it."""
     wanted=[n for n in TOP if (source/n).is_file()]
     require(len(wanted)==len(TOP),'Incomplete Python archive')
-    for folder in ('DLLs','tcl','Lib'):
+    # Tcl and Tk carry their own script libraries inside their DLLs in this archive, so there is no separate tcl folder to take.
+    require(not (source/'tcl').exists(),'Review the Tcl files in this Python archive')
+    for folder in ('DLLs','Lib'):
         for name in names(source/folder):
             if not any(fnmatch.fnmatch(part,skip) for part in Path(name).parts for skip in SKIP):wanted.append(folder+'/'+name)
     return wanted
