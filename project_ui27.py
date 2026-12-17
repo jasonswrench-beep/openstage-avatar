@@ -121,12 +121,11 @@ class ProjectCommands:
         if not hasattr(self,'saved_state'):return
         changed=self.project_state()!=self.saved_state
         title=self.project_file.stem if self.project_file else ('Author slide' if getattr(self,'author_session',None) else 'Untitled')
-        import workspace41
         short=title if len(title)<=26 else title[:23]+'...'
         state='Unsaved' if changed else ('Saved' if self.project_file else '')
         self.project_heading=(short,state)
         self.fit_project_heading()
-        self.w.title(('* ' if changed else '')+title+'   /   OpenStage Avatar   /   Preview '+str(workspace41.VERSION))
+        self.w.title(('* ' if changed else '')+title+'   /   OpenStage Avatar')
         if not changed or not self.recovery_enabled.get():
             self.clear_checkpoint()
         else:

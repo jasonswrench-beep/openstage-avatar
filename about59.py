@@ -40,7 +40,7 @@ def show(app):
     top=tk.Frame(w,bg=suite.SHELL,padx=18,pady=10)
     top.pack(fill='x')
     suite.brand(app,top)
-    tk.Label(top,text=f'Local preview {ui.VERSION}',bg=suite.SHELL,fg=suite.QUIET,
+    tk.Label(top,text=f'Version {ui.RELEASE}',bg=suite.SHELL,fg=suite.QUIET,
              font=(suite.FONT,10)).pack(side='right')
     body=tk.Frame(w,bg=suite.PAGE,padx=18,pady=14)
     body.pack(fill='both',expand=True)

@@ -7,8 +7,8 @@ import runtime34 as rt,studio20 as studio,voices34
 
 def report(checks):
     """Keep the data directory, error text and user project details off the clipboard."""
-    from workspace41 import VERSION
-    rows=[f'OpenStage Avatar | Preview {VERSION}']
+    from workspace41 import RELEASE
+    rows=[f'OpenStage Avatar | Version {RELEASE}']
     for name,ok,_ in checks:
         rows.append(f'{name} | {"OK" if ok else "Check required"}')
     return '\n'.join(rows)

@@ -48,7 +48,7 @@ def run(parent):
                     for label,c in buttons.items():
                         assert c.winfo_width()>=c.winfo_reqwidth()-2,label
                     buttons['Copy summary'].invoke()
-                    assert tmp not in report[-1] and f'Preview {workspace41.VERSION}' in report[-1]
+                    assert tmp not in report[-1] and f'Version {workspace41.RELEASE}' in report[-1]
                     if not state:
                         assert report[-1].count('| OK')==4
                         get_parent=windll.user32.GetParent
