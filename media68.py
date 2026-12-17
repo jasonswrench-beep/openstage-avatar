@@ -4,10 +4,13 @@ from pathlib import Path
 import json,os,stat,tempfile
 import runtime34 as rt
 
-PROVIDER='external-verified-8.1.1'
+# The separately installed build this release was tested with. The two program hashes are in Runtime/manifest.json.
+VERSION='9.1'
+BUILD=f'ffmpeg-{VERSION}-full_build'
+PROVIDER=rt.MEDIA_PROVIDER
 TOOLS=('ffmpeg','ffprobe')
-GUIDE='Choose Project > Media setup to locate the FFmpeg 8.1.1 full build.'
-DOWNLOAD='https://github.com/GyanD/codexffmpeg/releases/tag/8.1.1'
+GUIDE=f'Choose Project > Media setup to locate the FFmpeg {VERSION} full build.'
+DOWNLOAD='https://github.com/GyanD/codexffmpeg/releases/tag/'+VERSION
 
 class MediaError(RuntimeError):pass
 
@@ -16,9 +19,9 @@ def enabled():
 
 def automatic():
     local=Path.home()/'AppData/Local'
-    return (local/'Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1.1-full_build/bin',
-            local/'Programs/ffmpeg-8.1.1-full_build/bin',
-            Path('C:/Program Files/ffmpeg-8.1.1-full_build/bin'))
+    return (local/'Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe'/BUILD/'bin',
+            local/'Programs'/BUILD/'bin',
+            Path('C:/Program Files')/BUILD/'bin')
 
 def preference():
     return rt.DATA/'media-tools.json'
@@ -107,7 +110,7 @@ def instructions(app,owner,focus):
         label.pack(fill='x',pady=(0,10))
         return label
     line('Set up FFmpeg for Windows',16,True,suite.TEXT)
-    line('1. Get the Gyan FFmpeg 8.1.1 full build for Windows. The button below opens the publisher’s release page on GitHub in your browser. Avatar does not install anything.')
+    line(f'1. Get the Gyan FFmpeg {VERSION} full build for Windows. The button below opens the publisher’s release page on GitHub in your browser. Avatar does not install anything.')
     line('2. Extract the full build to a permanent local folder. Keep the files together. If your organization manages software, ask IT for the extracted folder.')
     line('3. Return to Media setup and choose the extracted folder or its bin folder. Avatar checks ffmpeg.exe and ffprobe.exe before saving the location.')
     note=line(DOWNLOAD,9,False,suite.TEAL)
@@ -145,7 +148,7 @@ def show(app,owner=None):
         return line
     label('Media tools for Avatar',16,True,suite.TEXT)
     label('Avatar uses FFmpeg and FFprobe for previews and exports in both Avatar and Author.')
-    label('Choose the extracted Gyan FFmpeg 8.1.1 full build folder or its bin folder. Avatar checks both programs before saving the location.')
+    label(f'Choose the extracted Gyan FFmpeg {VERSION} full build folder or its bin folder. Avatar checks both programs before saving the location.')
     help_button=suite.btn(app,body,'How to get FFmpeg',lambda:instructions(app,win,browse))
     help_button.pack(anchor='w',pady=(0,10))
     status=label('',10,True,suite.TEAL)

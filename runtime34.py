@@ -5,6 +5,8 @@ import hashlib,json,os,sys,subprocess,re
 from functools import lru_cache
 
 ROOT=Path(__file__).resolve().parent
+# Names the external FFmpeg pair this release accepts. Change it together with media68.VERSION and the manifest hashes.
+MEDIA_PROVIDER='external-verified-9.1'
 RUNTIME=ROOT/'Runtime'
 PACKAGED=RUNTIME.is_dir()
 DATA=Path(os.environ.get('OPENSTAGE_AVATAR_DATA') or
@@ -48,22 +50,13 @@ def verified(path,expected):
     except OSError:pass
     raise RuntimeError(f'Avatar component {path.name} is missing or changed. Restore the application files.')
 
-def external_media(config):
-    """Use one matched, pre-approved pair. Never search PATH or a project folder."""
-    home=Path.home()/'AppData/Local/Microsoft/WinGet/Packages'
-    folder=home/'Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1.1-full_build/bin'
-    if not folder.is_dir():
-        raise RuntimeError('This private preview needs the separately installed WinGet FFmpeg 8.1.1 full build. No media tools were downloaded.')
-    return {n:verified(folder/(n+'.exe'),config['tools'][n]) for n in ('ffmpeg','ffprobe')}
-
 def media(name):
     """Only use media binaries that match this build's catalog."""
     if name not in ('ffmpeg','ffprobe'):raise ValueError('Unknown media tool.')
     if not PACKAGED:return name
     data=manifest()
     provider=data.get('media_provider','bundled')
-    if provider=='external-winget-8.1.1':return external_media(data)[name]
-    if provider=='external-verified-8.1.1':
+    if provider==MEDIA_PROVIDER:
         import media68
         return media68.find(data)[name]
     if provider!='bundled':raise RuntimeError('Unrecognized media configuration. Restore the application files.')

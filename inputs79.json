@@ -1,0 +1,17 @@
+{
+ "python": {
+  "version": "3.15.3",
+  "url": "https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.zip",
+  "archive": "inputs/python/python-3.15.3-amd64.zip",
+  "sha256": "dbc2e800084e725942726e67cc8d9e65574b3c8287f3f09bb89429a8ac284307",
+  "folder": "inputs/python/3.15.3"
+ },
+ "ffmpeg": {
+  "version": "9.1",
+  "url": "https://github.com/GyanD/codexffmpeg/releases/download/9.1/ffmpeg-9.1-full_build.zip",
+  "archive": "inputs/ffmpeg/ffmpeg-9.1-full_build.zip",
+  "sha256": "f9a83be8f97b8989a223a15e4af234accd0842bacf7c126af5a3aae759785e48",
+  "folder": "inputs/ffmpeg/extracted/ffmpeg-9.1-full_build/bin",
+  "ships": false
+ }
+}

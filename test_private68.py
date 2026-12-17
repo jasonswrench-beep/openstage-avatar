@@ -86,4 +86,12 @@ class ExternalMedia(unittest.TestCase):
         media.choose(target)
         self.assertEqual(rt.media('ffmpeg'),target/'ffmpeg.exe')
 
+class Release(unittest.TestCase):
+    def test_one_version_everywhere(self):
+        # The text, the download page, the standard folders and the manifest's provider must all name the same build.
+        self.assertTrue(rt.MEDIA_PROVIDER.endswith('-'+media.VERSION))
+        self.assertTrue(media.DOWNLOAD.endswith('/'+media.VERSION))
+        self.assertIn(media.VERSION,media.GUIDE)
+        for folder in media.automatic():self.assertEqual((folder.name,folder.parent.name),('bin',media.BUILD))
+
 if __name__=='__main__':unittest.main()

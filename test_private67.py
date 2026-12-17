@@ -30,17 +30,6 @@ class Package(unittest.TestCase):
     def test_changed(self):
         self.assertEqual(self.compile_fixture('different'),4)
         self.assertFalse((self.base/'Review67').exists())
-    def test_pair(self):
-        folder=self.base/'AppData/Local/Microsoft/WinGet/Packages/Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe/ffmpeg-8.1.1-full_build/bin'
-        files={n:folder/(n+'.exe') for n in ('ffmpeg','ffprobe')}
-        config={'tools':{n:hashlib.sha256(n.encode()).hexdigest() for n in files}}
-        with patch.object(Path,'home',return_value=self.base):
-            with self.assertRaises(RuntimeError):runtime34.external_media(config)
-            folder.mkdir(parents=True)
-            for n,p in files.items():p.write_bytes(n.encode())
-            self.assertEqual(runtime34.external_media(config),files)
-            files['ffprobe'].write_bytes(b'changed')
-            with self.assertRaises(RuntimeError):runtime34.external_media(config)
     def test_inputs(self):
         inputs=installer67.inputs()
         for path in ['Avatar/Runtime/Media/ffmpeg.exe',private67.SITE+'espeakng_loader/espeak-ng.dll',
