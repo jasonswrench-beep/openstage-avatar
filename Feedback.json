@@ -1,0 +1,14 @@
+{
+  "course": "Giving feedback",
+  "cards": [
+    {"line":1,"section":"The conversation","title":"“Be more professional.”","detail":"What would you change before Friday?"},
+    {"line":4,"section":"A better opening","title":"Start with a moment you both remember.","detail":"Give the other person a place to start."},
+    {"line":6,"section":"The moment","title":"Yesterday, on the budget slide","detail":"Pat asked about travel costs."},
+    {"line":7,"section":"The observation","title":"“You moved to the next slide…”","detail":"“…while Pat was still speaking.”"},
+    {"line":9,"section":"The effect","title":"“I missed the last part of the question.”","detail":"Which figure did Pat mean?"},
+    {"line":11,"section":"The invitation","title":"“What was happening for you at that point?”","detail":"Pause and listen to the answer."},
+    {"line":13,"section":"Two explanations","title":"An automatic slide advance?","detail":"Or did your teammate think Pat was finished?"},
+    {"line":15,"section":"Try it yourself","title":"Draft your opening.","steps":["One moment you both remember","One thing you saw or heard","One effect it had on you"]},
+    {"line":17,"section":"Read it aloud","title":"Can they picture what happened?","detail":"Then ask for their side of the story."}
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "stock-09": {
+    "name": "Aisyah",
+    "fit": "375f7eec97e8aad3afb73f6fd91175744dfdae5bf29650f66500d9c833529f26"
+  },
+  "stock-10": {
+    "name": "Blayne",
+    "fit": "b181dbb599cdf99b2154c214c94f2d859dbf1909fb3f84269a85273f84d60a49"
+  },
+  "stock-06": {
+    "name": "Daryl",
+    "fit": "8291f16f5bfdd4f41e21dac24bc5bb0b67c41bddffddf63b4ab599afbf1a1ddf"
+  },
+  "stock-05": {
+    "name": "David",
+    "fit": "b3c1a1cb00d90ce9e6dc4fcc7a4fcdb4d5a782b197c9ddd4ef5699d910d5798a"
+  },
+  "stock-07": {
+    "name": "Gerry",
+    "fit": "996e7cecac8dbf37eab162f01c1c013bd378321d0eb68849a4454b33e306b8d4"
+  },
+  "stock-11": {
+    "name": "Harold",
+    "fit": "0dc87468b1e6f15a4ae48b391dd2853556b39a26ba94ce4e7732941fd2e45f01"
+  },
+  "stock-03": {
+    "name": "Jacob",
+    "fit": "558fa0c29c1a195e1318eac02630157cb80977b038b3e926638fa8f4bf6b5790"
+  },
+  "stock-04": {
+    "name": "Kathy",
+    "fit": "abcdec9eda556690c0426dd4a5890b256bcf1f79bbdd145c386a84fd8226c59d"
+  },
+  "stock-02": {
+    "name": "Ken",
+    "fit": "470d26ff18d3df475e192e2d1195960c9de769f192498e497043584fb2769602"
+  },
+  "stock-01": {
+    "name": "Lisa",
+    "fit": "f9f1e90357d81c5ad78859a5a0fb7c62a2f3769de2c7db6a786f43537fa2fd48"
+  },
+  "stock-12": {
+    "name": "Makoa",
+    "fit": "5a40dcb02ec4c9f6041571b6ebfec6d535b2908e8c9bc546e0d0d9dfef2aaa1a"
+  },
+  "stock-15": {
+    "name": "Malina",
+    "fit": "7ebfcb594cc7bf913f5761091a6073cef32471980e841e2a4f215d293f3c89c1"
+  },
+  "stock-13": {
+    "name": "Mei",
+    "fit": "7cf42f851d881b5420c8fba27f586270f33b2b204eeff7b00ccc23cddbb83643"
+  },
+  "stock-08": {
+    "name": "Salma",
+    "fit": "99a715d610cad2c0b33480441a8d1fe77b3ebe9463a004c489af5e238511ce1c"
+  },
+  "stock-14": {
+    "name": "Yusuf",
+    "fit": "9ba38570344197e43817f5bce4ac38a58afe34035b2210e86ecf8f7b5ef3dd9f"
+  }
+}

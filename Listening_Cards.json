@@ -1,0 +1,36 @@
+{
+  "course": "Active listening",
+  "cards": [
+    {
+      "line": 1,
+      "section": "The moment",
+      "title": "“Fine. I’ll just do it myself.”",
+      "detail": "A teammate takes over the task."
+    },
+    {
+      "line": 2,
+      "section": "Listen for tone",
+      "title": "What did you hear?",
+      "detail": "Frustration, relief, or both?"
+    },
+    {
+      "line": 3,
+      "section": "Check your reading",
+      "title": "Ask before giving advice.",
+      "detail": "Your first interpretation might be wrong."
+    },
+    {
+      "line": 4,
+      "section": "Try saying it",
+      "title": "“It sounds like you’re feeling stuck. What would help?”",
+      "detail": "Leave room for a different perspective."
+    },
+    {
+      "line": 5,
+      "section": "Make space",
+      "title": "Then pause.",
+      "detail": "Give them room to answer."
+    }
+  ],
+  "caption_hash": "d87c9554a88866d737d12178e692fce90663e40780acb1063c4e3bca288cbb39"
+}
