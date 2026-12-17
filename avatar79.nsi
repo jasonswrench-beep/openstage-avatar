@@ -49,6 +49,21 @@ VIAddVersionKey "ProductVersion" "${VERSION}"
 
 Var Had       ; an earlier copy was set aside
 Var Problem   ; why the folder cannot be used
+Var Busy      ; one of Avatar's programs is running
+
+; Windows lets a folder be renamed while a program in it runs, but never opens a running program for writing.
+; AVATAR_PROGRAMS, from files79.nsh, asks this of every program in the folder. Nothing is written.
+!macro ASK PROGRAM_PATH
+  ${If} ${FileExists} "${PROGRAM_PATH}"
+    ClearErrors
+    FileOpen $0 "${PROGRAM_PATH}" a
+    ${If} ${Errors}
+      StrCpy $Busy 1
+    ${Else}
+      FileClose $0
+    ${EndIf}
+  ${EndIf}
+!macroend
 
 !macro STOP CODE TEXT
   MessageBox MB_OK|MB_ICONSTOP "${TEXT}" /SD IDOK
@@ -110,6 +125,19 @@ Function PutBack
   ${EndIf}
 FunctionEnd
 
+; Moves a project someone saved in the program folder to the new copy, then deletes the old one. A project that cannot move keeps the old copy.
+Function DropPrevious
+  FindFirst $0 $1 "$INSTDIR.previous\*.osavatar"
+  ${DoWhile} $1 != ""
+    Rename "$INSTDIR.previous\$1" "$INSTDIR\$1"
+    FindNext $0 $1
+  ${Loop}
+  FindClose $0
+  ${IfNot} ${FileExists} "$INSTDIR.previous\*.osavatar"
+    RMDir /r "$INSTDIR.previous"
+  ${EndIf}
+FunctionEnd
+
 Function .onInstFailed
   Call PutBack
 FunctionEnd
@@ -124,17 +152,24 @@ Section "-Avatar"
   ${EndIf}
   ; What an interrupted installation left: either it finished and only the old copy remains, or the old copy goes back.
   Call PutBack
-  ${If} ${FileExists} "$INSTDIR.previous\uninstall.exe"
-    RMDir /r "$INSTDIR.previous"
+  ${If} ${FileExists} "$INSTDIR\uninstall.exe"
+    ${If} ${FileExists} "$INSTDIR.previous\uninstall.exe"
+    ${OrIf} ${FileExists} "$INSTDIR.previous\Runtime\*.*"
+      Call DropPrevious
+    ${EndIf}
   ${EndIf}
 
   StrCpy $Had 0
   ${If} ${FileExists} "$INSTDIR\uninstall.exe"
-    ; Windows refuses to rename a folder while a program in it is running, so this is also the check that Avatar is closed.
     again:
+    StrCpy $Busy 0
+    !insertmacro AVATAR_PROGRAMS
     ClearErrors
-    Rename "$INSTDIR" "$INSTDIR.previous"
-    ${If} ${Errors}
+    ${If} $Busy = 0
+      Rename "$INSTDIR" "$INSTDIR.previous"
+    ${EndIf}
+    ${If} $Busy = 1
+    ${OrIf} ${Errors}
       MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${BUSY}" /SD IDCANCEL IDRETRY again
       SetErrorLevel 5
       Abort
@@ -189,14 +224,7 @@ Section "-Avatar"
   ${EndIf}
 
   ${If} $Had = 1
-    ; A project someone saved in the program folder comes along. Everything else in the old copy was the program.
-    FindFirst $0 $1 "$INSTDIR.previous\*.osavatar"
-    ${DoWhile} $1 != ""
-      Rename "$INSTDIR.previous\$1" "$INSTDIR\$1"
-      FindNext $0 $1
-    ${Loop}
-    FindClose $0
-    RMDir /r "$INSTDIR.previous"
+    Call DropPrevious
   ${EndIf}
 SectionEnd
 
@@ -208,9 +236,14 @@ Section "Uninstall"
     Abort
   ${EndIf}
   again:
+  StrCpy $Busy 0
+  !insertmacro AVATAR_PROGRAMS
   ClearErrors
-  Rename "$INSTDIR" "$INSTDIR.removing"
-  ${If} ${Errors}
+  ${If} $Busy = 0
+    Rename "$INSTDIR" "$INSTDIR.removing"
+  ${EndIf}
+  ${If} $Busy = 1
+  ${OrIf} ${Errors}
     MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "${BUSY}" /SD IDCANCEL IDRETRY again
     SetErrorLevel 5
     Abort

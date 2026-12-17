@@ -27,11 +27,14 @@ def tagged(release):
     c.require('v'+RELEASE in tags if release else tags,'Tag this commit first')
 
 def owned():
-    """What the uninstaller deletes: each file at the top, and the folders that hold nothing but the program."""
+    """What the uninstaller deletes: each file at the top, and the folders that hold nothing but the program.
+    Also the programs that must not be running before an update or removal."""
     table=c.names(c.APP)
     lines=['!macro AVATAR_FILES']
     lines+=[f'  Delete "$INSTDIR\\{n}"' for n in table if '/' not in n]
     lines+=[f'  RMDir /r "$INSTDIR\\{d}"' for d in sorted({n.split('/')[0] for n in table if '/' in n})]
+    lines+=['!macroend','!macro AVATAR_PROGRAMS']
+    lines+=['  !insertmacro ASK "$INSTDIR\\'+n.replace('/','\\')+'"' for n in table if n.lower().endswith('.exe')]
     c.require(not any('$' in l.replace('$INSTDIR','') for l in lines),'A name NSIS would change')
     return '\n'.join(lines+['!macroend',''])
 
