@@ -11,7 +11,7 @@ import suite57 as suite
 from suite57 import (SHELL,HOVER,ON_SHELL as MINT,ACTION as TEAL,DARK,TINT,WHITE,TEXT,
                      MUTED,PAGE,SOFT,LINE,EDGE,FOCUS,FONT)
 VERSION=60  # The design generation the interface checks ask for.
-RELEASE='1.0.0'  # What people see. The installer takes its version from here.
+RELEASE='1.0.1'  # What people see. The installer takes its version from here.
 ICONS=json.loads(Path(__file__).with_name('avatar-icons.json').read_text('utf8'))['icons']
 
 def icon(app,name,color,size=17,space=0):

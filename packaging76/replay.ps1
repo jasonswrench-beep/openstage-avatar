@@ -5,7 +5,7 @@ $build = Join-Path (Split-Path -Parent $PSScriptRoot) 'build'
 $target = Join-Path $build ('redistribution76-' + [guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $target | Out-Null
 Write-Output "Trial directory $target"
-foreach ($file in 'stage.py','prepare.py','verify.py','evidence.py','export_test.py','voices_test.py','owner-inputs.json') {
+foreach ($file in 'stage.py','prepare.py','verify.py','export_test.py','voices_test.py') {
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot $file) -Destination $target
 }
 function Invoke-AvatarTrialCheck {
